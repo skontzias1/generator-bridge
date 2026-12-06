@@ -1,0 +1,76 @@
+# Generator Bridge: relays a Generac Evolution controller's RS-232 accessory port to TCP for GenMon.
+# Wiring (via a MAX3232 module): GPIO17 (TX2) -> MAX3232 RXD, GPIO16 (RX2) <- MAX3232 TXD.
+# Copy secrets.yaml.example to secrets.yaml and fill it in. Set genmon_host to the IP of the
+# machine that runs GenMon (e.g. your Home Assistant host).
+substitutions:
+  genmon_host: 192.0.2.10   # placeholder (documentation address): replace with your GenMon host IP
+
+esphome:
+  name: generator-bridge
+  friendly_name: Generator Bridge
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none   # steadier serial-over-TCP link
+
+  ap:
+    ssid: "Generator-Bridge Fallback"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+uart:
+  id: generator_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 9600
+
+# Serial over TCP for GenMon. Only the GenMon host may connect.
+uart_tcp:
+  - id: genmon_tcp
+    uart_id: generator_uart
+    role: server
+    port: 6638
+    allowed_ips:
+      - ${genmon_host}/32
+
+binary_sensor:
+  - platform: uart_tcp
+    uart_tcp_id: genmon_tcp
+    connected:
+      name: "GenMon Connected"
+
+button:
+  - platform: restart
+    name: "Restart"
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+
+text_sensor:
+  - platform: version
+    name: "ESPHome Version"
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
