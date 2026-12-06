@@ -60,8 +60,8 @@ adds a solderless build, port-power, a printable case and a beginner guide.
 | Serial path ESP32 → MAX3232 → DB9 (loopback echo over TCP) | Passed |
 | Bridge powered from the controller's port | Working (port read +3.5 V, ESP32 runs) |
 | Wi-Fi from inside the closed cabinet | −69 dBm on a power bank; −79 to −81 dBm on port power |
-| GenMon reading the controller end to end | **Not yet confirmed**: waiting on the DB9 screw block |
-| Printed case | Designed and fit-checked; not yet printed |
+| GenMon reading the controller end to end | **Working** (Evolution, air-cooled; 0 CRC errors) |
+| Printed case | Printed and installed |
 
 ## Parts (summary)
 
@@ -77,8 +77,8 @@ Full list with prices: [bill of materials](docs/bill-of-materials.md).
 |---|---|---|
 | ESP32 **3V3** | MAX3232 VCC | Never VIN/5V: the module's logic must match the ESP32's 3.3 V |
 | ESP32 GND | MAX3232 GND | |
-| ESP32 **GPIO17** (TX2 / D17) | MAX3232 RXD | ESP32 transmits |
-| ESP32 **GPIO16** (RX2 / D16) | MAX3232 TXD | ESP32 receives |
+| ESP32 **GPIO17** (TX2 / D17) | MAX3232 TXD | ESP32 transmits (our module; see note) |
+| ESP32 **GPIO16** (RX2 / D16) | MAX3232 RXD | ESP32 receives |
 | Cable wire **1** (+5 V) | ESP32 **VIN** (or 5V) | Powers the bridge from the port |
 | Cable wire **2** (GND) | ESP32 GND | |
 | Cable wire **7** (controller RX) | DB9 screw **2** | |
@@ -87,6 +87,8 @@ Full list with prices: [bill of materials](docs/bill-of-materials.md).
 
 Wire numbers are the plug's cavity numbers (plug face, latch up: top row 5 6 7 8, bottom row 1 2 3 4).
 Labels on ESP32 boards vary (`5V`/`VIN`, `17`/`TX2`/`D17`): **go by the labels printed on your board.**
+MAX3232 modules vary too: ours labels its pins by what to connect (TX2 → TXD). If the echo test gets nothing
+back, swap the two data jumpers.
 
 ## Quick start
 
@@ -114,7 +116,7 @@ Labels on ESP32 boards vary (`5V`/`VIN`, `17`/`TX2`/`D17`): **go by the labels p
 | Weak or no Wi-Fi | Antenna clicked onto the u.FL socket? Route the antenna outside the case (SMA bulkhead). |
 | ESP32 light off | Recheck wires 1/2 and their wire nuts. VIN to GND should read 3.5–5 V. |
 | ESP32 keeps restarting | Port power too weak. Use a fused 12 V-to-USB adapter on the generator battery instead of wire 1. |
-| Online, no generator data | Fuse out, swap the wires on DB9 screws 2 and 3. Check MAX3232 TXD/RXD aren't swapped. |
+| Online, no generator data | First run the echo test (short screws 2–3). No echo: swap the TXD/RXD jumpers, check the DB9 plug is fully seated. Echo OK: swap the wires on DB9 screws 2 and 3. |
 | GenMon can't connect | `genmon_host` must be the GenMon host's IP; only one client at a time; port 6638. |
 | Garbled echo, `0x00`/`0xFF` junk | RX jumper not on GPIO16: a floating pin picks up crosstalk. |
 | Echo works only when you hold the wire | Poor contact. Use the screw block; a paperclip in a bare DB9 socket doesn't hold. |
@@ -128,6 +130,13 @@ Labels on ESP32 boards vary (`5V`/`VIN`, `17`/`TX2`/`D17`): **go by the labels p
 - **The two halves of a cut extension cable have different plugs** (one has a double latch). Only one fits the
   port; keep both until you've tried. We had to trim an extra latch clip.
 - **Paperclips or bare wires in a DB9 socket don't hold contact.** Buy the screw-terminal breakout.
+- **Two DB9s with hex screw posts won't mate.** The posts collide and the plug stops short with the pins barely
+  touching. Unscrew one connector's posts; hold the pair with the case or a zip tie.
+- **MAX3232 TXD/RXD labels are not standard.** Ours needed TX2 → TXD, RX2 → RXD. One lucky echo in the wrong
+  direction cost us a day; require 3 clean echoes in a row.
+- **Test the bridge side before blaming the generator.** A paperclip on screws 2–3 splits the fault in half.
+- **The controller's utility sense can blip** (0 V for 6 s while we worked in the cabinet). Put a minimum outage
+  length on any "power restored" alert.
 - **Check pin labels on your actual board.** Ours printed `VIN`, `TX2`/`RX2` and `D18`-style names, with 3V3 on
   the opposite side from the reference drawing.
 - **Measure the port first.** "+5 V" read +3.5 V on ours. It still powered the ESP32, but Wi-Fi was weaker than

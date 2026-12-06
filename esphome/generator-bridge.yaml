@@ -1,5 +1,5 @@
 # Generator Bridge: relays a Generac Evolution controller's RS-232 accessory port to TCP for GenMon.
-# Wiring (via a MAX3232 module): GPIO17 (TX2) -> MAX3232 RXD, GPIO16 (RX2) <- MAX3232 TXD.
+# Wiring (via a MAX3232 module): GPIO17 (TX2) -> MAX3232 TXD, GPIO16 (RX2) <- MAX3232 RXD (our module labels pins by what to connect; the echo test settles it).
 # Copy secrets.yaml.example to secrets.yaml and fill it in. Set genmon_host to the IP of the
 # machine that runs GenMon (e.g. your Home Assistant host).
 substitutions:

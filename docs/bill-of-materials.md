@@ -9,7 +9,7 @@ Prices are typical online prices (USD, late 2026), not quotes. Total ≈ **$25�
 | 1 | 1 | ESP32 devkit | "ESP32-32U development board external antenna 38 pin CP2102" | $6–8 each (often 3-packs) | ESP32-32U 38-pin DevKitC clone, CP2102, 4 MB, u.FL socket | Any ESP32 devkit with GPIO16/17 broken out works. An external-antenna (32U) board helps inside a steel cabinet. |
 | 2 | 1 | 2.4 GHz antenna | u.FL (IPEX) lead + antenna; or u.FL-to-SMA bulkhead pigtail + SMA antenna | $3–6 | Came with the board | **Attach before powering** a 32U board (no PCB antenna). |
 | 3 | 1 | RS-232 level shifter | "MAX3232 RS232 to TTL module DB9 female" with a 4-pin header VCC/TXD/RXD/GND | $3–6 | MAX3232 module, DB9 female | Must run from 3.3 V. |
-| 4 | 1 | DB9 **male** screw-terminal breakout | "DB9 male breakout screw terminal" (solderless) | $3–6 | — (bought separately) | Plugs into the MAX3232's DB9 female. Cable wires 7 and 8 go under screws 2 and 3. |
+| 4 | 1 | DB9 **male** screw-terminal breakout | "DB9 male breakout screw terminal" (solderless) | $3–6 | — (bought separately) | Plugs into the MAX3232's DB9 female. Cable wires 7 and 8 go under screws 2 and 3. Both usually come with hex screw posts that collide: remove one pair. |
 | 5 | 1 | Generator cable | "8 pin CPU EPS 12V power extension cable" (male–female) | $5–8 | 8-pin CPU/EPS extension, ~30 cm | Cut in the middle. One of the two plugs fits Accessory Port 1. |
 | 6 | 1 pack | Female–female jumper wires | "Dupont jumper wires female female 20 cm" | $5 | Yes | 4 for ESP32↔MAX3232, 2 cut in half for power. |
 | 7 | 2 | Small wire nuts (or lever connectors) | 22–18 AWG wire nuts, or WAGO 221-412 | $1 | Small wire nuts | Joins cable wires 1/2 to half-jumpers. No soldering. |

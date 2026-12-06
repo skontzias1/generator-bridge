@@ -50,8 +50,9 @@ print at 45°.
 
 ## Assembly
 
-1. Push the DB9 screw block into the MAX3232's socket. Lay the pair along the long wall, screw terminals toward
-   the cable hole.
+1. Push the DB9 screw block into the MAX3232's socket until the frames touch (if both have hex screw posts,
+   remove one pair first; the lid spring holds the unlocked plug). Lay the pair along the long wall, screw
+   terminals toward the cable hole.
 2. Put the ESP32 (jumpers on) onto the pedestal, antenna end against the antenna wall, pins straddling the pedestal.
 3. Route the antenna out through the SMA hole or the notch.
 4. Lay the generator cable into the wall notch and weave it through the three posts. Wire nuts go in the space

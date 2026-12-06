@@ -130,7 +130,7 @@ function esp(bx,by,hl=[]) {
 const over=(a,b,col,cls,sw=6,extra='')=>`<path pathLength="1" class="${cls}" stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="round" ${extra} d="M${a[0]} ${a[1]} C ${a[0]-70} ${a[1]-90}, ${b[0]-150} ${b[1]-170}, ${b[0]} ${b[1]}"/>`;
 /* MAX3232 module: 4 pins on the left, 9-pin socket on the right, optional screw breakout. */
 function max(x,y,breakout=false,hl=[]) {
-  const names=['GND','RXD','TXD','VCC'], py=i=>y+22+i*24;
+  const names=['GND','TXD','RXD','VCC'], py=i=>y+22+i*24;
   let s=`<rect x="${x}" y="${y}" width="150" height="116" rx="8" fill="#2b6cb0"/>
          <rect x="${x+92}" y="${y+12}" width="74" height="92" rx="6" fill="#aab2bd" stroke="#6e7781"/>`;
   s+=T(x+72,y+110,'MAX3232',{z:10,f:'#dbeafe'});
@@ -180,23 +180,23 @@ const scenes = [
        <path d="M690 330 V250 L730 215 L770 250 V330 Z" fill="#fff" stroke="#24292f" stroke-width="3"/>`+T(730,300,'house',{z:13})+
       `<path d="M80 250 l30 -50 l30 50 z" fill="#ffd33d" stroke="#24292f" stroke-width="3"/>`+T(110,243,'!',{z:26})+T(110,275,'Touch nothing else',{z:14})+T(110,293,'in the cabinet',{z:14}),'30 120 760 300') },
 
- { t:'Four jumper wires', w:'Indoors', note:'<span class="bad">VCC goes to 3V3. Never VIN / 5V.</span> Go by the printed labels: TX2 (or D17) → RXD, RX2 (or D16) → TXD, any GND → GND. Positions on your board may differ from the drawing.', draw:()=>{
+ { t:'Four jumper wires', w:'Indoors', note:'<span class="bad">VCC goes to 3V3. Never VIN / 5V.</span> Go by the printed labels: TX2 (or D17) → TXD, RX2 (or D16) → RXD (on our module; some label the other way, and the echo test settles it), any GND → GND. Positions on your board may differ from the drawing.', draw:()=>{
     const e=esp(150,100,['L18','R12','R8','R7']), m=max(540,200);
     return svg(e.s+m.s+
-      over(e.L(18),m.P.VCC,'#d1242f','draw d1')+wire(e.R(12),m.P.GND,'#24292f','d2',-20)+wire(e.R(8),m.P.RXD,'#0969da','d3')+wire(e.R(7),m.P.TXD,'#8250df','d4')+
+      over(e.L(18),m.P.VCC,'#d1242f','draw d1')+wire(e.R(12),m.P.GND,'#24292f','d2',-20)+wire(e.R(8),m.P.TXD,'#0969da','d3')+wire(e.R(7),m.P.RXD,'#8250df','d4')+
       `<g class="pop p1">`+T(130,60,'3V3 → VCC',{z:19,f:'#d1242f'})+`</g><g class="pop p2">`+T(310,60,'GND → GND',{z:19,f:'#24292f'})+
-      `</g><g class="pop p3">`+T(490,60,'TX2 → RXD',{z:19,f:'#0969da'})+`</g><g class="pop p4">`+T(670,60,'RX2 → TXD',{z:19,f:'#8250df'})+`</g>`+
+      `</g><g class="pop p3">`+T(490,60,'TX2 → TXD',{z:19,f:'#0969da'})+`</g><g class="pop p4">`+T(670,60,'RX2 → RXD',{z:19,f:'#8250df'})+`</g>`+
       T(215,400,'USB end',{z:12,w:400,f:'#5b6570'}),'0 30 800 385'); } },
 
  { t:'Echo test', w:'Indoors', note:' Connect to port 6638 (e.g. <code>nc &lt;bridge-ip&gt; 6638</code>), type, and check it echoes back. No screw block yet? A paperclip U in holes 2 and 3 works but grips poorly.', draw:()=>{
     const e=esp(60,100,['L18','R12','R8','R7']), m=max(360,210,true,[2,3]), a=m.S[2], b=m.S[3];
     const thin=(p,q,c)=>`<path d="M${p[0]} ${p[1]} C ${(p[0]+q[0])/2} ${p[1]}, ${(p[0]+q[0])/2} ${q[1]}, ${q[0]} ${q[1]}" fill="none" stroke="${c}" stroke-width="4" opacity=".55"/>`;
-    return svg(e.s+m.s+over(e.L(18),m.P.VCC,'#d1242f','',4,'opacity=".55"')+thin(e.R(12),m.P.GND,'#24292f')+thin(e.R(8),m.P.RXD,'#0969da')+thin(e.R(7),m.P.TXD,'#8250df')+
+    return svg(e.s+m.s+over(e.L(18),m.P.VCC,'#d1242f','',4,'opacity=".55"')+thin(e.R(12),m.P.GND,'#24292f')+thin(e.R(8),m.P.TXD,'#0969da')+thin(e.R(7),m.P.RXD,'#8250df')+
       `<path pathLength="1" class="draw d2" stroke="#ffd33d" stroke-width="9" d="M${a[0]} ${a[1]-10} C ${a[0]} ${a[1]-95}, ${b[0]} ${b[1]-95}, ${b[0]} ${b[1]-10}"/>
        <path pathLength="1" class="draw d3" stroke="#24292f" stroke-width="8" d="M125 372 V 425 H 250"/>
        <rect x="250" y="400" width="130" height="50" rx="8" fill="#0969da" class="pop p3"/>`+
       `<g class="pop p3">`+T(315,431,'USB power',{z:15,f:'#fff'})+`</g>`+
-      `<circle r="8" fill="#0969da"><animateMotion dur="3s" begin="4.5s" repeatCount="indefinite" path="M${e.R(8)[0]} ${e.R(8)[1]} L ${m.P.RXD[0]} ${m.P.RXD[1]} H ${a[0]} V ${a[1]-10} C ${a[0]} ${a[1]-95}, ${b[0]} ${b[1]-95}, ${b[0]} ${b[1]-10} V ${m.P.TXD[1]} H ${m.P.TXD[0]} L ${e.R(7)[0]} ${e.R(7)[1]}"/></circle>`+
+      `<circle r="8" fill="#0969da"><animateMotion dur="3s" begin="4.5s" repeatCount="indefinite" path="M${e.R(8)[0]} ${e.R(8)[1]} L ${m.P.TXD[0]} ${m.P.TXD[1]} H ${a[0]} V ${a[1]-10} C ${a[0]} ${a[1]-95}, ${b[0]} ${b[1]-95}, ${b[0]} ${b[1]-10} V ${m.P.RXD[1]} H ${m.P.RXD[0]} L ${e.R(7)[0]} ${e.R(7)[1]}"/></circle>`+
       num(650,60,1,'')+T(650,98,'Push the screw block',{z:15})+T(650,117,'into the 9-pin socket',{z:15})+
       `<path d="M650 125 V 195" stroke="#0969da" stroke-width="3" stroke-dasharray="5 5"/>`+
       num((a[0]+b[0])/2-150,95,2,'p1')+`<g class="pop p1">`+T((a[0]+b[0])/2-150,133,'Short wire from',{z:15})+T((a[0]+b[0])/2-150,152,'screw 2 to screw 3',{z:15})+`</g>`+

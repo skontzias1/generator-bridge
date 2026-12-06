@@ -35,19 +35,25 @@ The same steps as an animated page: download [build-guide.html](build-guide.html
 |---|---|
 | 3V3 | VCC (**never** VIN/5V) |
 | GND | GND |
-| GPIO17 (TX2 / D17) | RXD |
-| GPIO16 (RX2 / D16) | TXD |
+| GPIO17 (TX2 / D17) | TXD |
+| GPIO16 (RX2 / D16) | RXD |
 
-Go by the labels printed on your board; positions differ between boards.
+Go by the labels printed on your board; positions differ between boards. MAX3232 modules don't agree on what
+"TXD"/"RXD" mean: ours names the ESP32 pin to connect (TX2 → TXD). If the echo test gets nothing back, swap
+the two data jumpers and try again.
 
 ### 4. Echo test
 
 ![Echo test](images/steps/04-echo-test.svg)
 
-- Push the DB9 screw block into the MAX3232 socket; short wire from screw 2 to screw 3.
+- Push the DB9 screw block into the MAX3232 socket until the frames touch. If both connectors have hex screw
+  posts, they hit each other and the plug never seats: unscrew the posts on one of them first.
+- Short wire from screw 2 to screw 3, both screws tight.
 - Temporarily add your computer's IP to `allowed_ips`, re-flash, then `nc <bridge-ip> 6638` and type.
   Each line should come straight back.
+- Nothing back at all: swap the TXD/RXD jumpers at the module.
 - Garbage (`0x00`/`0xFF`) or fragments: the RX jumper isn't on GPIO16, or the contact is poor.
+- Pass means 3 of 3 clean echoes in a row. One lucky echo isn't a pass: ours "passed" once in the wrong direction.
 - Remove the short wire and your computer's IP afterwards. Tape-label TXD/RXD so they stay as tested.
 
 ### 5. Make the cable
