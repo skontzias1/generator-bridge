@@ -54,3 +54,16 @@ panel([0.01, 0.02, 0.52, 0.92], img, l, "Lid snaps on (6 hooks). No screws, no t
 img, l = render([(T(base), G)] + parts, (0.0, -1.0, -0.001), ppm=5)
 panel([0.54, 0.02, 0.45, 0.92], img, l, "Top view: green ESP32, blue MAX3232+DB9, yellow wire nuts")
 plt.savefig(sys.argv[1], facecolor='white'); print("saved", sys.argv[1])
+
+# second picture: lid from below (snap hooks, cable tongue, the two leaf springs) and the print layout
+if len(sys.argv) > 2:
+    fig2 = plt.figure(figsize=(16, 7), dpi=110)
+    def panel2(pos, img, lims, title):
+        ax = fig2.add_axes(pos); ax.imshow(img, extent=lims, interpolation='antialiased'); ax.set_aspect('equal'); ax.axis('off'); ax.set_title(title, fontsize=14, loc='left')
+    img, l = render([(T(lid), O)], (-0.6, 0.9, -0.8), ppm=5)
+    panel2([0.01, 0.02, 0.5, 0.9], img, l, "Lid from below: 6 snap hooks, cable tongue, 2 leaf springs")
+    bp, lp = D.to_mesh(D.base()), D.to_mesh(D.lid())
+    lp.apply_translation([0, -lp.bounds[0][1] - lp.extents[1] - 18, 0])
+    img, l = render([(T(bp), G), (T(lp), O)], (-0.5, -0.9, -0.9), ppm=4)
+    panel2([0.52, 0.02, 0.47, 0.9], img, l, "Print layout: both parts flat, no supports")
+    fig2.savefig(sys.argv[2], facecolor='white'); print("saved", sys.argv[2])

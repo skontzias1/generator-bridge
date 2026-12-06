@@ -1,0 +1,25 @@
+<svg viewBox="0 70 800 390" xmlns="http://www.w3.org/2000/svg"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><style>text{font-family:-apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif}.draw{fill:none;stroke-linecap:round}path{stroke-linecap:round}</style><path pathLength="1" class="draw d3" stroke="#24292f" stroke-width="4" d="M647 112 C 700 60, 730 120, 740 150"/><rect x="734" y="150" width="14" height="110" rx="6" fill="#24292f" class="pop p3"/><text x="741" y="285" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f24" class="">antenna</text><text x="741" y="303" font-size="13" font-weight="700" text-anchor="middle" fill="#1b1f24" class="">first</text><rect x="60" y="130" width="250" height="160" rx="10" fill="#24292f"/><rect x="72" y="142" width="226" height="136" rx="4" fill="#dbeafe"/>
+      <rect x="30" y="290" width="310" height="18" rx="8" fill="#aab2bd"/><text x="185" y="205" font-size="22" font-weight="700" text-anchor="middle" fill="#0969da" class="">Computer</text><rect x="92" y="230" width="186" height="16" rx="8" fill="#fff"/><rect x="92" y="230" width="186" height="16" rx="8" fill="#1a7f37" class="fill"/><rect x="542" y="84" width="166" height="282" rx="8" fill="#2f6f3e"/>
+         <rect x="560" y="90" width="130" height="270" rx="6" fill="#1f2937"/>
+         <rect x="590" y="100" width="70" height="80" rx="4" fill="#c9ced6" stroke="#8b949e"/>
+         <circle cx="647" cy="112" r="6" fill="#d4a72c" stroke="#7d4e00" stroke-width="2"/>
+         <rect x="607" y="338" width="36" height="26" rx="3" fill="#aab2bd"/><text x="625" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#444c56" class="">ESP32</text><circle cx="551" cy="344" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="344" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="330.8" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="330.8" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="317.6" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="317.6" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="304.4" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="304.4" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="291.2" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="291.2" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="278" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="278" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="264.8" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="264.8" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="251.60000000000002" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="251.60000000000002" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="238.4" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="238.4" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="225.2" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="225.2" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="212" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="212" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="198.8" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="198.8" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="185.60000000000002" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="185.60000000000002" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="172.4" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="172.4" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="159.20000000000002" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="159.20000000000002" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="146" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="146" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="132.8" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="132.8" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="119.60000000000002" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="119.60000000000002" r="5" fill="#d0d7de" stroke="#57606a"/><circle cx="551" cy="106.4" r="5" fill="#d0d7de" stroke="#57606a"/>
+        <circle cx="699" cy="106.4" r="5" fill="#d0d7de" stroke="#57606a"/><path pathLength="1" class="draw d1" stroke="#24292f" stroke-width="8" d="M340 300 C 440 300, 440 420, 625 420 V 358"/><text x="450" y="440" font-size="14" font-weight="400" text-anchor="middle" fill="#5b6570" class="">USB data cable</text></svg>

@@ -166,7 +166,7 @@ const scenes = [
  { t:'Load the software', w:'Indoors', note:'<span class="bad">Antenna on before power</span>', draw:()=>{
     const e=esp(560,90);
     return svg(`<path pathLength="1" class="draw d3" stroke="#24292f" stroke-width="4" d="M${e.ant[0]} ${e.ant[1]} C 700 60, 730 120, 740 150"/><rect x="734" y="150" width="14" height="110" rx="6" fill="#24292f" class="pop p3"/>`+T(741,285,'antenna',{z:13})+T(741,303,'first',{z:13})+`<rect x="60" y="130" width="250" height="160" rx="10" fill="#24292f"/><rect x="72" y="142" width="226" height="136" rx="4" fill="#dbeafe"/>
-      <rect x="30" y="290" width="310" height="18" rx="8" fill="#aab2bd"/>`+T(185,205,'Mac',{z:22,f:'#0969da'})+
+      <rect x="30" y="290" width="310" height="18" rx="8" fill="#aab2bd"/>`+T(185,205,'Computer',{z:22,f:'#0969da'})+
       `<rect x="92" y="230" width="186" height="16" rx="8" fill="#fff"/><rect x="92" y="230" width="186" height="16" rx="8" fill="#1a7f37" class="fill"/>`+
       e.s+`<path pathLength="1" class="draw d1" stroke="#24292f" stroke-width="8" d="M340 300 C 440 300, 440 420, 625 420 V 358"/>`+
       T(450,440,'USB data cable',{z:14,w:400,f:'#5b6570'}),'0 70 800 390'); } },
